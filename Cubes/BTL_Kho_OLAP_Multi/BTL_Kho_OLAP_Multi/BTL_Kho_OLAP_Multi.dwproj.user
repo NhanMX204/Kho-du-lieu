@@ -1,0 +1,29 @@
+<AnalysisServicesUserConfiguration xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0">
+  <Configurations>
+    <Configuration>
+      <Name>Development</Name>
+      <Options>
+        <UserIDs>
+          <ConfigurationSetting>
+            <Id>BTL Kho</Id>
+            <Name>BTL Kho</Name>
+            <Value xsi:type="xsd:string">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAj/DMrYRS80e3wfemiCMbowAAAAAQAAAAQgBUAEwAIABLAGgAbwAAABBmAAAAAQAAIAAAAIziZyqQucWnINb46zB+Xdnvb/BNFM3dSNQj4rgK2aS5AAAAAA6AAAAAAgAAIAAAAK8MW+W8LOsgunCesPUyPpYVGsj6alyBO/HA8ShfwD8qEAAAAPCEYvhlRZaJIyDwubin7HtAAAAAjH6gF7vkPmkJDfJvWEkDNI3sDKYW3pFafBWtyK2u5NJyHxL23RrEh/gTjCTpk0ChKJvxLVGAcoA5QZVPPMTSrw==</Value>
+          </ConfigurationSetting>
+        </UserIDs>
+        <UserPasswords>
+          <ConfigurationSetting>
+            <Id>BTL Kho</Id>
+            <Name>BTL Kho</Name>
+            <Value xsi:type="xsd:string">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAj/DMrYRS80e3wfemiCMbowAAAAAQAAAAQgBUAEwAIABLAGgAbwAAABBmAAAAAQAAIAAAABDQtBNdfpAS2dUA3lzBB7aUUjoaRDdbAitNpuUhL3PQAAAAAA6AAAAAAgAAIAAAAHv1dL8KcdOYxV5oo1L4pkF4JrUtNZEyrVfwqzNmW9TFIAAAAIToA+fQK/IwM8LvcNRglEUB00kJ13hrVx6uDVWx+aCXQAAAAD8QE8eSVpXfMM4F1wMyB7LJRpjlnj/8qggs+GbwNQt+vJmTcRS8i8uzlNCkM26apUfzm+u7JPY2qrVK0QwnTYs=</Value>
+          </ConfigurationSetting>
+        </UserPasswords>
+        <TargetServer>LAPTOP-1COJ9VTE</TargetServer>
+        <TargetDatabase>BTL_Kho_OLAP_Multi</TargetDatabase>
+        <StartObject>
+          <ObjectId></ObjectId>
+          <ObjectType>Current</ObjectType>
+        </StartObject>
+      </Options>
+    </Configuration>
+  </Configurations>
+</AnalysisServicesUserConfiguration>

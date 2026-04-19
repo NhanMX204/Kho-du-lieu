@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="MAINHAN_SERVER_MULTI_01 BTL_Kho sa"
+  DTS:DTSID="{D2C6EABA-FB76-4FE5-920A-50E4A34F78CA}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=np:\\.\pipe\LOCALDB#D88FA9D4\tsql\query;User ID=sa;Initial Catalog=BTL_Kho;Provider=SQLOLEDB.1;Persist Security Info=True;Auto Translate=False;Application Name=SSIS-KhoDL-{D2C6EABA-FB76-4FE5-920A-50E4A34F78CA}localhost.BTL_Kho.sa;">
+      <DTS:Password
+        DTS:Name="Password"
+        Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAj/DMrYRS80e3wfemiCMbowAAAAACAAAAAAAQZgAAAAEAACAAAAAQ9F0bZWV8jbSL+Fmw0QB3MYksACGWsFpXwelb6Aa0UwAAAAAOgAAAAAIAACAAAABVtqw+kdwzt03ZQIJtQTXk1Dp2tXVXMvvDCQi47+pxJYAAAABFUMnF31Wg1WRPS5XIRq1K3+iJfediX82beNKkcalxM++LVzS2iMgqlRZArSGXD//lWbdFPS91D59SY+ge7HOL8OkKAETxRfGWoboc4TF3DwWgdTN3H5k7ULY6Y0ejFO+CjOQBt/ZfY4WfFuJGaP3h+q6NfOqFnmMNlswTxUdGvEAAAAC16HilzqUM/puLuWXmTgf1B5mzGKz6fyJ62CzZhmz6x1JAwGufPuvKa17KfKs8aRk4/IInNzQaUxwwGG/yt6Ru</DTS:Password>
+    </DTS:ConnectionManager>
+  </DTS:ObjectData>
+</DTS:ConnectionManager>
