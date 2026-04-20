@@ -7,10 +7,10 @@
     <DTS:ConnectionManager
       DTS:ConnectRetryCount="1"
       DTS:ConnectRetryInterval="5"
-      DTS:ConnectionString="Data Source=np:\\.\pipe\LOCALDB#D88FA9D4\tsql\query;User ID=sa;Initial Catalog=BTL_IDB;Provider=SQLOLEDB.1;Persist Security Info=True;Auto Translate=False;Application Name=SSIS-{2E6E78E2-DAA6-4816-B112-ABAD7B55215F}DANGNGUYEN_SERVER_MULTI_01.BTL_IDB.sa;">
+      DTS:ConnectionString="Data Source=np:\\.\pipe\LOCALDB#DD0EE4E2\tsql\query;User ID=sa;Initial Catalog=BTL_IDB;Provider=SQLOLEDB.1;Persist Security Info=True;Auto Translate=False;Application Name=SSIS-{2E6E78E2-DAA6-4816-B112-ABAD7B55215F}DANGNGUYEN_SERVER_MULTI_01.BTL_IDB.sa;">
       <DTS:Password
         DTS:Name="Password"
-        Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAj/DMrYRS80e3wfemiCMbowAAAAACAAAAAAAQZgAAAAEAACAAAAA+OvilImef3fUw7PYWt23DMbEMq4Bw2poKLyjClSfwfwAAAAAOgAAAAAIAACAAAAC96TyUua57yPTVYK2tw0W3ShJv2UE7JPabbOWguy5K8IAAAAC1AIZckCt7lOmqChX/fqxaLEgQEd7ZnbIn6BI+xbov24YyoUI2IbVgfs/aRUpKQpzcelXZH1wFiKTLUcb1OYFc04cKQWMXvOBIB5j5nPWigC4x3j2E7cAh4ECS6oAsF7wVBKrGue3aZ/m574l1K6oy0mPRn73YFbEDY3ksYBknREAAAADx2O0srECdtmgigdhGVx3aoN0r8X2n2Yc6/6XOzVYiMi8oJuyXpakz142P6WbG6sdxGS8Xkq8D81dk/naBbEd0</DTS:Password>
+        Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAj/DMrYRS80e3wfemiCMbowAAAAACAAAAAAAQZgAAAAEAACAAAAD75qpi5HQk8YNoK7P7kQ7CpTW6Xu38TTJajvx3qTY6owAAAAAOgAAAAAIAACAAAAAOup5Gbs37hp20NXO0ZYm5n/dhb77F8pktZgaBkTsUsYAAAAAUWlrbGKziUF2UaZNFa22Eg5PB19i52dXY9p0s1bt7Ygqo7/uxCiUDVcT9udMEUWPMSODQi/YYhz58sk7iPVacuS9877Vo0wsAleGghsGew/9c6upacQNtE8+QigqBL1+pshJKaUt8+MQCe6S8W2GiYrsiRfq0XppKFUmzGe3pZkAAAACsZjSMXkRH34Kq+kNc7IgZy/ScuCV94+b0SeKn1ZPHZJYW0SlE3JSpfz5rF1dHVykjlMGf9ya2JNowDcGaomnI</DTS:Password>
     </DTS:ConnectionManager>
   </DTS:ObjectData>
 </DTS:ConnectionManager>

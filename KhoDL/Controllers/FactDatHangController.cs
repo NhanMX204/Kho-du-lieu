@@ -251,18 +251,21 @@ public class DatHangController : ControllerBase
     {
         try
         {
-            using (var conn = new AdomdConnection(_connectionString))
+            // Dùng SQL trực tiếp trên BTL_Kho để tránh MDX hierarchy issue
+            using (var conn = new SqlConnection(_connectionStringSQL))
             {
                 conn.Open();
-
-                string mdxQuery = @"
-                    SELECT 
-                        {[Measures].[Tongtien]} ON COLUMNS,
-                        [Dim Dia Chi].[Bang].[Bang].MEMBERS ON ROWS
-                    FROM [4D_DatHang]
+                string sql = @"
+                    SELECT
+                        dc.bang,
+                        SUM(fd.tongtien) AS tongTien
+                    FROM Fact_DatHang fd
+                    JOIN Dim_DiaChi dc ON fd.maTP = dc.maTP
+                    WHERE dc.bang IS NOT NULL AND dc.bang <> ''
+                    GROUP BY dc.bang
+                    ORDER BY tongTien DESC
                 ";
-
-                using (var cmd = new AdomdCommand(mdxQuery, conn))
+                using (var cmd = new SqlCommand(sql, conn))
                 using (var reader = cmd.ExecuteReader())
                 {
                     var result = new List<object>();
@@ -270,11 +273,10 @@ public class DatHangController : ControllerBase
                     {
                         result.Add(new
                         {
-                            bang = reader[0]?.ToString(), // [Dim Dia Chi].[Bang]
-                            tongTien = reader.IsDBNull(1) ? 0 : Convert.ToDecimal(reader[1]) // [Measures].[Tongtien]
+                            bang    = reader["bang"].ToString(),
+                            tongTien = Convert.ToDecimal(reader["tongTien"])
                         });
                     }
-
                     return Ok(result);
                 }
             }
@@ -291,33 +293,32 @@ public class DatHangController : ControllerBase
     {
         try
         {
-            using (var conn = new AdomdConnection(_connectionString))
+            // Dùng SQL trực tiếp trên BTL_Kho — tránh lỗi MDX hierarchy
+            using (var conn = new SqlConnection(_connectionStringSQL))
             {
                 conn.Open();
-
-                string mdxQuery = @"
-                    SELECT 
-                        NON EMPTY {[Measures].[Tongtien]} ON COLUMNS,
-                        [Dim Dia Chi].[Hierarchy].[Ten TP].MEMBERS ON ROWS
-                    FROM [4D_DatHang]
+                string sql = @"
+                    SELECT
+                        dc.tenTP,
+                        SUM(fd.tongtien) AS tongTien
+                    FROM Fact_DatHang fd
+                    JOIN Dim_DiaChi dc ON fd.maTP = dc.maTP
+                    WHERE dc.tenTP IS NOT NULL AND dc.tenTP <> ''
+                    GROUP BY dc.tenTP
+                    ORDER BY tongTien DESC
                 ";
-
-                using (var cmd = new AdomdCommand(mdxQuery, conn))
+                using (var cmd = new SqlCommand(sql, conn))
                 using (var reader = cmd.ExecuteReader())
                 {
                     var result = new List<object>();
                     while (reader.Read())
                     {
-                        var col0 = reader[0]?.ToString();
-                        var col1 = reader[1]?.ToString();
-                        Console.WriteLine($"DEBUG: col0 = {col0}, col1 = {col1}");
                         result.Add(new
                         {
-                            tenTP = reader[0]?.ToString(), // [Dim Dia Chi].[Hierarchy].[Ten TP]
-                            tongTien = reader.ToString() // [Measures].[Tongtien]
+                            tenTP    = reader["tenTP"].ToString(),
+                            tongTien = Convert.ToDecimal(reader["tongTien"])
                         });
                     }
-
                     return Ok(result);
                 }
             }

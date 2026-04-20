@@ -7,14 +7,14 @@
           <ConfigurationSetting>
             <Id>BTL Kho</Id>
             <Name>BTL Kho</Name>
-            <Value xsi:type="xsd:string">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAj/DMrYRS80e3wfemiCMbowAAAAAQAAAAQgBUAEwAIABLAGgAbwAAABBmAAAAAQAAIAAAAIziZyqQucWnINb46zB+Xdnvb/BNFM3dSNQj4rgK2aS5AAAAAA6AAAAAAgAAIAAAAK8MW+W8LOsgunCesPUyPpYVGsj6alyBO/HA8ShfwD8qEAAAAPCEYvhlRZaJIyDwubin7HtAAAAAjH6gF7vkPmkJDfJvWEkDNI3sDKYW3pFafBWtyK2u5NJyHxL23RrEh/gTjCTpk0ChKJvxLVGAcoA5QZVPPMTSrw==</Value>
+            <Value xsi:type="xsd:string">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAj/DMrYRS80e3wfemiCMbowAAAAAQAAAAQgBUAEwAIABLAGgAbwAAABBmAAAAAQAAIAAAAJhzyVapbBUkmoZiG3DLllgVx1RHKsW7cRbrGZhoO6RFAAAAAA6AAAAAAgAAIAAAABWrqSA6HdVEnRRWtlfof7UE9lQlaTvTZrobjwJhoChbEAAAAO135WJZKpdep3YZuPttQKFAAAAA08hC4ZZgPY2VRMTbNAD2U9UkXI+8xc4/1+Gba+E1MA11i+cW8SmOpsBG3Qyfbc3/D01g95iq9lhvFSLc87N9mA==</Value>
           </ConfigurationSetting>
         </UserIDs>
         <UserPasswords>
           <ConfigurationSetting>
             <Id>BTL Kho</Id>
             <Name>BTL Kho</Name>
-            <Value xsi:type="xsd:string">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAj/DMrYRS80e3wfemiCMbowAAAAAQAAAAQgBUAEwAIABLAGgAbwAAABBmAAAAAQAAIAAAABDQtBNdfpAS2dUA3lzBB7aUUjoaRDdbAitNpuUhL3PQAAAAAA6AAAAAAgAAIAAAAHv1dL8KcdOYxV5oo1L4pkF4JrUtNZEyrVfwqzNmW9TFIAAAAIToA+fQK/IwM8LvcNRglEUB00kJ13hrVx6uDVWx+aCXQAAAAD8QE8eSVpXfMM4F1wMyB7LJRpjlnj/8qggs+GbwNQt+vJmTcRS8i8uzlNCkM26apUfzm+u7JPY2qrVK0QwnTYs=</Value>
+            <Value xsi:type="xsd:string">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAj/DMrYRS80e3wfemiCMbowAAAAAQAAAAQgBUAEwAIABLAGgAbwAAABBmAAAAAQAAIAAAAFHUAykzFGuTaZzAOhz6NG2vmnY/XAHyKdXQhtL2R1++AAAAAA6AAAAAAgAAIAAAAOlKkBQLKHw0GdKnqvTme0uSF/i5AtZrEhJ5n2O34oXHIAAAADIRaL+FNi9tXQ0c3/SghC8mMkXffm6FMdkEvh/u0A8xQAAAAF0qZUys3fFofS+07Q4fbjS022+vRDWpHXLC7DF8tb/evQonb2f49twltQia81ycJzGRdHoOdGT14K8s+jvuasc=</Value>
           </ConfigurationSetting>
         </UserPasswords>
         <TargetServer>LAPTOP-1COJ9VTE</TargetServer>

@@ -10,8 +10,20 @@
         <WinAuthDomain />
         <ServerName>LAPTOP-1COJ9VTE</ServerName>
         <PathOnServer />
-        <UserIDs />
-        <UserPasswords />
+        <UserIDs>
+          <ConfigurationSetting>
+            <Id>{2E6E78E2-DAA6-4816-B112-ABAD7B55215F}</Id>
+            <Name>{2E6E78E2-DAA6-4816-B112-ABAD7B55215F}</Name>
+            <Value xsi:type="xsd:string">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAj/DMrYRS80e3wfemiCMbowAAAABOAAAAewAyAEUANgBFADcAOABFADIALQBEAEEAQQA2AC0ANAA4ADEANgAtAEIAMQAxADIALQBBAEIAQQBEADcAQgA1ADUAMgAxADUARgB9AAAAEGYAAAABAAAgAAAAAJB9dAdy3dcR6553Q+5/s8VlLmyqjmfwYy3L1y+S3hQAAAAADoAAAAACAAAgAAAA07U/WbnNkJ/9i+FjiLKea7MxjDoBaxMlElpdX1b1778QAAAAryKSO6iQlArRR7LX6W7PoEAAAAAcvztGUkges/ES7cMrlcWENwrgQePp31SwaGhhfO0ogdT4glzj1wtfDN5rHVz5jIazaOmA5BTfwp1nb1z2aQUj</Value>
+          </ConfigurationSetting>
+        </UserIDs>
+        <UserPasswords>
+          <ConfigurationSetting>
+            <Id>{2E6E78E2-DAA6-4816-B112-ABAD7B55215F}</Id>
+            <Name>{2E6E78E2-DAA6-4816-B112-ABAD7B55215F}</Name>
+            <Value xsi:type="xsd:string">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAj/DMrYRS80e3wfemiCMbowAAAABOAAAAewAyAEUANgBFADcAOABFADIALQBEAEEAQQA2AC0ANAA4ADEANgAtAEIAMQAxADIALQBBAEIAQQBEADcAQgA1ADUAMgAxADUARgB9AAAAEGYAAAABAAAgAAAAnemS4RuSFG+nCUpS1VEN54cdriivGGSuC0J2X3rtzwIAAAAADoAAAAACAAAgAAAAL3JgcsGSesApO+l/mq0P6rGlFth9pJT418Yv18+fCmEgAAAA8vNvsaN3xT9Nz9V5gGC8P1Hui7ihykJQnV1/T5tqsaBAAAAADs+RRsSK08yL5V/Nhey6GbtDgpKtOIdmXi5Y57q0PCUyhQw2etN64FtDjgi/HvveuFwnu/FNNndP/w0ZagJu6A==</Value>
+          </ConfigurationSetting>
+        </UserPasswords>
         <OfflineMode>false</OfflineMode>
         <ProgressReporting>true</ProgressReporting>
         <ParameterConfigurationSensitiveValues>

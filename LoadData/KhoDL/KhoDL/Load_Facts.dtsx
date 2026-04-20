@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Load_Facts"
   DTS:PackageType="5"
-  DTS:VersionBuild="294"
-  DTS:VersionGUID="{6A49DCB3-4941-4651-8064-B0D4F4BF9AC1}">
+  DTS:VersionBuild="312"
+  DTS:VersionGUID="{53BF69E3-C70B-4E14-8156-2D8386B0546F}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -713,6 +713,27 @@ where [refTable].[maCH] = ? and [refTable].[maTP] = ? and [refTable].[sodienthoa
                       cachedName="maTP"
                       externalMetadataColumnId="Package\DiaChi\Dim_VanPhongDaiDien.Inputs[OLE DB Destination Input].ExternalColumns[maTP]"
                       lineageId="Package\DiaChi\VanPhongDaiDien.Outputs[OLE DB Source Output].Columns[maTP]" />
+                    <inputColumn
+                      refId="Package\DiaChi\Dim_VanPhongDaiDien.Inputs[OLE DB Destination Input].Columns[tenTP]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="tenTP"
+                      externalMetadataColumnId="Package\DiaChi\Dim_VanPhongDaiDien.Inputs[OLE DB Destination Input].ExternalColumns[tenTP]"
+                      lineageId="Package\DiaChi\VanPhongDaiDien.Outputs[OLE DB Source Output].Columns[tenTP]" />
+                    <inputColumn
+                      refId="Package\DiaChi\Dim_VanPhongDaiDien.Inputs[OLE DB Destination Input].Columns[diachiVP]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="diachiVP"
+                      externalMetadataColumnId="Package\DiaChi\Dim_VanPhongDaiDien.Inputs[OLE DB Destination Input].ExternalColumns[diachiVP]"
+                      lineageId="Package\DiaChi\VanPhongDaiDien.Outputs[OLE DB Source Output].Columns[diachiVP]" />
+                    <inputColumn
+                      refId="Package\DiaChi\Dim_VanPhongDaiDien.Inputs[OLE DB Destination Input].Columns[bang]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="bang"
+                      externalMetadataColumnId="Package\DiaChi\Dim_VanPhongDaiDien.Inputs[OLE DB Destination Input].ExternalColumns[bang]"
+                      lineageId="Package\DiaChi\VanPhongDaiDien.Outputs[OLE DB Source Output].Columns[bang]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -820,7 +841,7 @@ where [refTable].[maTP] = ? and [refTable].[tenTP] = ? and [refTable].[diachiVP]
                   containsID="true"
                   dataType="System.String"
                   description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
-                  name="ParameterMap">#{Package\DiaChi\VanPhongDaiDien.Outputs[OLE DB Source Output].Columns[maTP]};#{Package\DiaChi\80:invalid};#{Package\DiaChi\81:invalid};#{Package\DiaChi\82:invalid};</property>
+                  name="ParameterMap">#{Package\DiaChi\VanPhongDaiDien.Outputs[OLE DB Source Output].Columns[maTP]};#{Package\DiaChi\77:invalid};#{Package\DiaChi\78:invalid};#{Package\DiaChi\79:invalid};</property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the column code page to use when code page information is unavailable from the data source."
@@ -2748,14 +2769,6 @@ where [refTable].[maKH] = ? and [refTable].[tenKH] = ? and [refTable].[ngaydatha
                       externalMetadataColumnId="Package\Load_Fact_DatHang\Fact_DatHang.Inputs[OLE DB Destination Input].ExternalColumns[soluongdat]"
                       lineageId="Package\Load_Fact_DatHang\Load Fact_DatHang.Outputs[OLE DB Source Output].Columns[soluongdat]" />
                     <inputColumn
-                      refId="Package\Load_Fact_DatHang\Fact_DatHang.Inputs[OLE DB Destination Input].Columns[maTG_convert]"
-                      cachedCodepage="1252"
-                      cachedDataType="str"
-                      cachedLength="8"
-                      cachedName="maTG_convert"
-                      externalMetadataColumnId="Package\Load_Fact_DatHang\Fact_DatHang.Inputs[OLE DB Destination Input].ExternalColumns[maTG]"
-                      lineageId="Package\Load_Fact_DatHang\Data Conversion.Outputs[Data Conversion Output].Columns[maTG_convert]" />
-                    <inputColumn
                       refId="Package\Load_Fact_DatHang\Fact_DatHang.Inputs[OLE DB Destination Input].Columns[tongtien]"
                       cachedDataType="i4"
                       cachedName="tongtien"
@@ -2767,6 +2780,14 @@ where [refTable].[maKH] = ? and [refTable].[tenKH] = ? and [refTable].[ngaydatha
                       cachedName="maTP"
                       externalMetadataColumnId="Package\Load_Fact_DatHang\Fact_DatHang.Inputs[OLE DB Destination Input].ExternalColumns[maTP]"
                       lineageId="Package\Load_Fact_DatHang\Load Fact_DatHang.Outputs[OLE DB Source Output].Columns[maTP]" />
+                    <inputColumn
+                      refId="Package\Load_Fact_DatHang\Fact_DatHang.Inputs[OLE DB Destination Input].Columns[maTG_convert]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="8"
+                      cachedName="maTG_convert"
+                      externalMetadataColumnId="Package\Load_Fact_DatHang\Fact_DatHang.Inputs[OLE DB Destination Input].ExternalColumns[maTG]"
+                      lineageId="Package\Load_Fact_DatHang\Data Conversion.Outputs[Data Conversion Output].Columns[maTG_convert]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -3076,7 +3097,7 @@ where [refTable].[maMH] = ? and [refTable].[maKH] = ? and [refTable].[maTP] = ? 
                   dataType="System.Int32"
                   description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
                   name="NoMatchBehavior"
-                  typeConverter="LookupNoMatchBehavior">0</property>
+                  typeConverter="LookupNoMatchBehavior">1</property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
@@ -3194,27 +3215,10 @@ where [refTable].[maMH] = ? and [refTable].[maKH] = ? and [refTable].[maTP] = ? 
                 <output
                   refId="Package\Load_Fact_DatHang\Lookup.Outputs[Lookup Match Output]"
                   errorOrTruncationOperation="Lookup"
-                  errorRowDisposition="RedirectRow"
                   exclusionGroup="1"
                   name="Lookup Match Output"
                   synchronousInputId="Package\Load_Fact_DatHang\Lookup.Inputs[Lookup Input]">
                   <outputColumns>
-                    <outputColumn
-                      refId="Package\Load_Fact_DatHang\Lookup.Outputs[Lookup Match Output].Columns[maTG]"
-                      codePage="1252"
-                      dataType="str"
-                      errorOrTruncationOperation="Copy Column"
-                      length="8"
-                      lineageId="Package\Load_Fact_DatHang\Lookup.Outputs[Lookup Match Output].Columns[maTG]"
-                      name="maTG"
-                      truncationRowDisposition="FailComponent">
-                      <properties>
-                        <property
-                          dataType="System.String"
-                          description="Specifies the column in the reference table from which a column is copied."
-                          name="CopyFromReferenceColumn">maTG</property>
-                      </properties>
-                    </outputColumn>
                     <outputColumn
                       refId="Package\Load_Fact_DatHang\Lookup.Outputs[Lookup Match Output].Columns[maMH]"
                       dataType="i4"
@@ -3283,6 +3287,22 @@ where [refTable].[maMH] = ? and [refTable].[maKH] = ? and [refTable].[maTP] = ? 
                           dataType="System.String"
                           description="Specifies the column in the reference table from which a column is copied."
                           name="CopyFromReferenceColumn">tongtien</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load_Fact_DatHang\Lookup.Outputs[Lookup Match Output].Columns[maTG]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Copy Column"
+                      length="8"
+                      lineageId="Package\Load_Fact_DatHang\Lookup.Outputs[Lookup Match Output].Columns[maTG]"
+                      name="maTG"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">maTG</property>
                       </properties>
                     </outputColumn>
                   </outputColumns>
@@ -7786,17 +7806,17 @@ WHERE ngaydathang IS NOT NULL</property>
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="112.8,41.6"
-          Id="Package\CuaHang\Lookup"
-          TopLeft="573.499991536141,184.499997332692" />
+          Size="145.6,41.6"
+          Id="Package\CuaHang\Dim_CuaHang"
+          TopLeft="336.428565077331,260.117641810006" />
         <NodeLayout
           Size="122.4,41.6"
           Id="Package\CuaHang\CuaHang"
           TopLeft="368.999994501472,89.9999986588955" />
         <NodeLayout
-          Size="145.6,41.6"
-          Id="Package\CuaHang\Dim_CuaHang"
-          TopLeft="336.428565077331,260.117641810006" />
+          Size="112.8,41.6"
+          Id="Package\CuaHang\Lookup"
+          TopLeft="573.499991536141,184.499997332692" />
         <EdgeLayout
           Id="Package\CuaHang.Paths[OLE DB Source Output]"
           TopLeft="430.199994501472,131.599998658896">
@@ -7871,6 +7891,32 @@ WHERE ngaydathang IS NOT NULL</property>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
+    design-time-name="Package\CuaHang\Dim_CuaHang">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\CuaHang\CuaHang">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
     design-time-name="Package\CuaHang\Lookup">
     <Properties>
       <Property>
@@ -7893,32 +7939,6 @@ WHERE ngaydathang IS NOT NULL</property>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\CuaHang\CuaHang">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\CuaHang\Dim_CuaHang">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
   <TaskHost
     design-time-name="Package\DiaChi">
     <LayoutInfo>
@@ -7929,13 +7949,47 @@ WHERE ngaydathang IS NOT NULL</property>
           Id="Package\DiaChi\Lookup"
           TopLeft="576.928572644993,178.205882229607" />
         <NodeLayout
-          Size="164,41.6"
-          Id="Package\DiaChi\VanPhongDaiDien"
-          TopLeft="411.999993860722,80.999998793006" />
-        <NodeLayout
           Size="186.4,41.6"
           Id="Package\DiaChi\Dim_VanPhongDaiDien"
           TopLeft="407.999993920326,338.999994948506" />
+        <NodeLayout
+          Size="164,41.6"
+          Id="Package\DiaChi\VanPhongDaiDien"
+          TopLeft="411.999993860722,80.999998793006" />
+        <EdgeLayout
+          Id="Package\DiaChi.Paths[OLE DB Source Output]"
+          TopLeft="493.999993860722,122.599998793006">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="139.328578784271,55.605883436601"
+              Start="0,0"
+              End="139.328578784271,48.105883436601">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,23.8029417183005" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,23.8029417183005"
+                    Point2="0,27.8029417183005"
+                    Point3="4,27.8029417183005" />
+                  <mssgle:LineSegment
+                    End="135.328578784271,27.8029417183005" />
+                  <mssgle:CubicBezierSegment
+                    Point1="135.328578784271,27.8029417183005"
+                    Point2="139.328578784271,27.8029417183005"
+                    Point3="139.328578784271,31.8029417183005" />
+                  <mssgle:LineSegment
+                    End="139.328578784271,48.105883436601" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <EdgeLayout
           Id="Package\DiaChi.Paths[Lookup No Match Output]"
           TopLeft="633.328572644993,219.805882229607">
@@ -7972,40 +8026,6 @@ WHERE ngaydathang IS NOT NULL</property>
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <EdgeLayout
-          Id="Package\DiaChi.Paths[OLE DB Source Output]"
-          TopLeft="493.999993860722,122.599998793006">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="139.328578784271,55.605883436601"
-              Start="0,0"
-              End="139.328578784271,48.105883436601">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,23.8029417183005" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,23.8029417183005"
-                    Point2="0,27.8029417183005"
-                    Point3="4,27.8029417183005" />
-                  <mssgle:LineSegment
-                    End="135.328578784271,27.8029417183005" />
-                  <mssgle:CubicBezierSegment
-                    Point1="135.328578784271,27.8029417183005"
-                    Point2="139.328578784271,27.8029417183005"
-                    Point3="139.328578784271,31.8029417183005" />
-                  <mssgle:LineSegment
-                    End="139.328578784271,48.105883436601" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
@@ -8025,7 +8045,7 @@ WHERE ngaydathang IS NOT NULL</property>
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q4:string">0</Value>
+          type="q4:int">0</Value>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -8033,7 +8053,7 @@ WHERE ngaydathang IS NOT NULL</property>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\DiaChi\VanPhongDaiDien">
+    design-time-name="Package\DiaChi\Dim_VanPhongDaiDien">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -8046,7 +8066,7 @@ WHERE ngaydathang IS NOT NULL</property>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\DiaChi\Dim_VanPhongDaiDien">
+    design-time-name="Package\DiaChi\VanPhongDaiDien">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -8064,17 +8084,21 @@ WHERE ngaydathang IS NOT NULL</property>
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="138.4,41.6"
-          Id="Package\DonDatHang\DonDatHang"
-          TopLeft="518.999992266297,69.9999989569187" />
+          Size="112.8,41.6"
+          Id="Package\DonDatHang\Lookup"
+          TopLeft="752.499988868833,156.499997749925" />
         <NodeLayout
           Size="163.2,41.6"
           Id="Package\DonDatHang\Dim_DonDatHang"
           TopLeft="534.499992117286,315.49999538064" />
         <NodeLayout
-          Size="112.8,41.6"
-          Id="Package\DonDatHang\Lookup"
-          TopLeft="752.499988868833,156.499997749925" />
+          Size="155.2,41.6"
+          Id="Package\DonDatHang\Data Conversion"
+          TopLeft="5.5,105.5" />
+        <NodeLayout
+          Size="138.4,41.6"
+          Id="Package\DonDatHang\DonDatHang"
+          TopLeft="518.999992266297,69.9999989569187" />
         <EdgeLayout
           Id="Package\DonDatHang.Paths[OLE DB Source Output]"
           TopLeft="588.199992266297,111.599998956919">
@@ -8106,13 +8130,11 @@ WHERE ngaydathang IS NOT NULL</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="155.2,41.6"
-          Id="Package\DonDatHang\Data Conversion"
-          TopLeft="5.5,105.5" />
         <EdgeLayout
           Id="Package\DonDatHang.Paths[Lookup No Match Output]"
           TopLeft="752.499988868833,177.299997749925">
@@ -8180,22 +8202,34 @@ WHERE ngaydathang IS NOT NULL</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\DonDatHang\DonDatHang">
+    design-time-name="Package\DonDatHang\Lookup">
     <Properties>
       <Property>
-        <Name>DataSourceViewID</Name>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dbo].[Dim_DonDatHang]</Value>
       </Property>
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q2:string">Table</Value>
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
@@ -8213,25 +8247,15 @@ WHERE ngaydathang IS NOT NULL</property>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\DonDatHang\Lookup">
+    design-time-name="Package\DonDatHang\DonDatHang">
     <Properties>
       <Property>
-        <Name>OverwriteParamsSQLProp</Name>
-        <Value
-          type="q2:boolean">false</Value>
-      </Property>
-      <Property>
-        <Name>UsedTableName</Name>
-        <Value
-          type="q3:string">[dbo].[Dim_DonDatHang]</Value>
+        <Name>DataSourceViewID</Name>
       </Property>
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q4:int">0</Value>
-      </Property>
-      <Property>
-        <Name>DataSourceViewID</Name>
+          type="q2:string">Table</Value>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
@@ -8322,7 +8346,7 @@ WHERE ngaydathang IS NOT NULL</property>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-85.9250386229156,44.449999061227,111.6127734375,11.609375"
+              BoundingBox="-77.0563862791657,44.449999061227,111.6127734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
@@ -8429,40 +8453,6 @@ WHERE ngaydathang IS NOT NULL</property>
           Id="Package\Load_Fact_DatHang\Data Conversion"
           TopLeft="823.333288348385,194.133331983354" />
         <EdgeLayout
-          Id="Package\Load_Fact_DatHang.Paths[OLE DB Source Output]"
-          TopLeft="672.099991342425,161.099998301268">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="229.23329700596,33.033333682086"
-              Start="0,0"
-              End="229.23329700596,25.533333682086">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,12.516666841043" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,12.516666841043"
-                    Point2="0,16.516666841043"
-                    Point3="4,16.516666841043" />
-                  <mssgle:LineSegment
-                    End="225.23329700596,16.516666841043" />
-                  <mssgle:CubicBezierSegment
-                    Point1="225.23329700596,16.516666841043"
-                    Point2="229.23329700596,16.516666841043"
-                    Point3="229.23329700596,20.516666841043" />
-                  <mssgle:LineSegment
-                    End="229.23329700596,25.533333682086" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
           Id="Package\Load_Fact_DatHang.Paths[Data Conversion Output]"
           TopLeft="823.333288348385,214.933331983354">
           <EdgeLayout.Curve>
@@ -8488,6 +8478,40 @@ WHERE ngaydathang IS NOT NULL</property>
                     Point3="-136.159500847967,52.013726730917" />
                   <mssgle:LineSegment
                     End="-256.819001695934,52.013726730917" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load_Fact_DatHang.Paths[OLE DB Source Output]"
+          TopLeft="672.099991342425,161.099998301268">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="229.23329700596,33.033333682086"
+              Start="0,0"
+              End="229.23329700596,25.533333682086">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,12.516666841043" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,12.516666841043"
+                    Point2="0,16.516666841043"
+                    Point3="4,16.516666841043" />
+                  <mssgle:LineSegment
+                    End="225.23329700596,16.516666841043" />
+                  <mssgle:CubicBezierSegment
+                    Point1="225.23329700596,16.516666841043"
+                    Point2="229.23329700596,16.516666841043"
+                    Point3="229.23329700596,20.516666841043" />
+                  <mssgle:LineSegment
+                    End="229.23329700596,25.533333682086" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -8583,7 +8607,7 @@ WHERE ngaydathang IS NOT NULL</property>
     design-time-name="Package\Load_Fact_DatHang_MH_KH_TG">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="170.4,41.6"
           Id="Package\Load_Fact_DatHang_MH_KH_TG\OLE DB Destination"
@@ -8623,7 +8647,9 @@ WHERE ngaydathang IS NOT NULL</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -8654,7 +8680,7 @@ WHERE ngaydathang IS NOT NULL</property>
     design-time-name="Package\Load_Fact_DatHang_MH_TP_TG">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="170.4,41.6"
           Id="Package\Load_Fact_DatHang_MH_TP_TG\OLE DB Destination"
@@ -8682,7 +8708,9 @@ WHERE ngaydathang IS NOT NULL</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -8727,6 +8755,42 @@ WHERE ngaydathang IS NOT NULL</property>
           Id="Package\Load_Fact_DatHang_Without_maCH\Lookup"
           TopLeft="637.499990582466,204.499997034669" />
         <EdgeLayout
+          Id="Package\Load_Fact_DatHang_Without_maCH.Paths[OLE DB Source Output]"
+          TopLeft="673.099991297722,141.099998599291">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="20.7999992847443,63.3999984353781"
+              Start="0,0"
+              End="20.7999992847443,55.8999984353781">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27.6999992176891" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,27.6999992176891"
+                    Point2="0,31.6999992176891"
+                    Point3="4,31.6999992176891" />
+                  <mssgle:LineSegment
+                    End="16.7999992847443,31.6999992176891" />
+                  <mssgle:CubicBezierSegment
+                    Point1="16.7999992847443,31.6999992176891"
+                    Point2="20.7999992847443,31.6999992176891"
+                    Point3="20.7999992847443,35.6999992176891" />
+                  <mssgle:LineSegment
+                    End="20.7999992847443,55.8999984353781" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
           Id="Package\Load_Fact_DatHang_Without_maCH.Paths[Lookup No Match Output]"
           TopLeft="693.899990582466,246.099997034669">
           <EdgeLayout.Curve>
@@ -8762,40 +8826,6 @@ WHERE ngaydathang IS NOT NULL</property>
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load_Fact_DatHang_Without_maCH.Paths[OLE DB Source Output]"
-          TopLeft="673.099991297722,141.099998599291">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="20.7999992847443,63.3999984353781"
-              Start="0,0"
-              End="20.7999992847443,55.8999984353781">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,27.6999992176891" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,27.6999992176891"
-                    Point2="0,31.6999992176891"
-                    Point3="4,31.6999992176891" />
-                  <mssgle:LineSegment
-                    End="16.7999992847443,31.6999992176891" />
-                  <mssgle:CubicBezierSegment
-                    Point1="16.7999992847443,31.6999992176891"
-                    Point2="20.7999992847443,31.6999992176891"
-                    Point3="20.7999992847443,35.6999992176891" />
-                  <mssgle:LineSegment
-                    End="20.7999992847443,55.8999984353781" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
@@ -8826,7 +8856,7 @@ WHERE ngaydathang IS NOT NULL</property>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
-          type="q2:boolean">false</Value>
+          type="q2:string">false</Value>
       </Property>
       <Property>
         <Name>UsedTableName</Name>
@@ -8836,7 +8866,7 @@ WHERE ngaydathang IS NOT NULL</property>
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q4:int">0</Value>
+          type="q4:string">0</Value>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -8879,7 +8909,9 @@ WHERE ngaydathang IS NOT NULL</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -8959,10 +8991,6 @@ WHERE ngaydathang IS NOT NULL</property>
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="112,41.6"
-          Id="Package\Load_Fact_HangNhap_CuaHang_ThoiGian\Đổ vào"
-          TopLeft="628.249990720302,65.749999102205" />
-        <NodeLayout
           Size="96.8,41.6"
           Id="Package\Load_Fact_HangNhap_CuaHang_ThoiGian\Kho"
           TopLeft="716.499989852309,240.499996945262" />
@@ -8970,6 +8998,10 @@ WHERE ngaydathang IS NOT NULL</property>
           Size="155.2,41.6"
           Id="Package\Load_Fact_HangNhap_CuaHang_ThoiGian\Data Conversion"
           TopLeft="821.249987762421,162.499997578561" />
+        <NodeLayout
+          Size="112,41.6"
+          Id="Package\Load_Fact_HangNhap_CuaHang_ThoiGian\Đổ vào"
+          TopLeft="628.249990720302,65.749999102205" />
         <EdgeLayout
           Id="Package\Load_Fact_HangNhap_CuaHang_ThoiGian.Paths[OLE DB Source Output]"
           TopLeft="684.249990720302,107.349999102205">
@@ -9042,14 +9074,6 @@ WHERE ngaydathang IS NOT NULL</property>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Load_Fact_HangNhap_CuaHang_ThoiGian\Đổ vào">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
     design-time-name="Package\Load_Fact_HangNhap_CuaHang_ThoiGian\Kho">
     <Properties>
       <Property>
@@ -9062,11 +9086,19 @@ WHERE ngaydathang IS NOT NULL</property>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load_Fact_HangNhap_CuaHang_ThoiGian\Đổ vào">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
   <TaskHost
     design-time-name="Package\Load_Fact_HangNhap_MatHang_CuaHang">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="149.6,41.6"
           Id="Package\Load_Fact_HangNhap_MatHang_CuaHang\OLE DB Source"
@@ -9106,7 +9138,9 @@ WHERE ngaydathang IS NOT NULL</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -9137,7 +9171,7 @@ WHERE ngaydathang IS NOT NULL</property>
     design-time-name="Package\Load_Fact_HangNhap_MatHang_ThoiGian">
     <LayoutInfo>
       <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="96.8,41.6"
           Id="Package\Load_Fact_HangNhap_MatHang_ThoiGian\Kho"
@@ -9181,7 +9215,9 @@ WHERE ngaydathang IS NOT NULL</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -9215,7 +9251,9 @@ WHERE ngaydathang IS NOT NULL</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -9431,7 +9469,9 @@ WHERE ngaydathang IS NOT NULL</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout

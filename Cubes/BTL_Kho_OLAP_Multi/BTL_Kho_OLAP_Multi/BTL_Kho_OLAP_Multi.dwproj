@@ -110,7 +110,7 @@
           <ConfigurationSetting>
             <Id>BTL Kho</Id>
             <Name>BTL Kho</Name>
-            <Value xsi:type="xsd:string">Provider=SQLOLEDB.1;Data Source=np:\\.\pipe\LOCALDB#D88FA9D4\tsql\query;Persist Security Info=True;Password=;User ID=;Initial Catalog=BTL_Kho</Value>
+            <Value xsi:type="xsd:string">Provider=SQLOLEDB.1;Data Source=np:\\.\pipe\LOCALDB#DD0EE4E2\tsql\query;Persist Security Info=True;Password=;User ID=;Initial Catalog=BTL_Kho</Value>
           </ConfigurationSetting>
         </ConnectionMappings>
         <ConnectionSecurityMappings>

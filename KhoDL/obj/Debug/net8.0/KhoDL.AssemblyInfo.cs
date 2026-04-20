@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("KhoDL")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2c89214e6404f969283c5708f5403f6116e127b2")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+592da4da2c518fe12ff3b66fe4fa3e869917843c")]
 [assembly: System.Reflection.AssemblyProductAttribute("KhoDL")]
 [assembly: System.Reflection.AssemblyTitleAttribute("KhoDL")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

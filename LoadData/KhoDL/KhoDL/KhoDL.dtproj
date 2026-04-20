@@ -26,7 +26,7 @@
           <SSIS:Property SSIS:Name="CreatorComputerName">DANGNGUYEN</SSIS:Property>
           <SSIS:Property SSIS:Name="Description">
           </SSIS:Property>
-          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAj/DMrYRS80e3wfemiCMbowAAAAACAAAAAAAQZgAAAAEAACAAAACRiRDqRnbw4bJhB7Heo3hxEPYYWYEdG0b8/17Qcw/qHgAAAAAOgAAAAAIAACAAAACbz47eSxMf3B6Cl+1jCYsP2Sm3wzqS4194PTMghFPAopAAAAA8miAq/s8VJv9I8JZFLSABpLtuW9i1gTjl+tN+dpeDxbXQ/K3TIuOh/SO6aIdUx0z2DTCvKVaHLu4aD9bXcZjJYA7NuSJbNS9K1f1tIhHLo3InuMW905/dsazLtgVEuBQYgfa1ANa6gCLXjKgDHAP3GNXoeTTrcfWO0Pyh8oVMLf3YcCVmDJPm12yAEy0HRsRAAAAA9V6j9mQmDrH0vyHRXh+Xl1oTQ96+T1AM/4Z4+9+CS6Js2KG+rrFX8QD751b7AD9rnzf1M+ZLJTuWTIvizCbR0g==</SSIS:Property>
+          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAj/DMrYRS80e3wfemiCMbowAAAAACAAAAAAAQZgAAAAEAACAAAABN4yJ3XYDxe+rBRDNU1hFgCorWBJJmlA9h+5R8UszxJwAAAAAOgAAAAAIAACAAAACsIxoZM7Zdwyxwox6ZupuLMbqC4KjlZpnatcx0IZHnBpAAAACRRXARD0EzqefKqE0eqbhtZTT7TshDda/KqcmwqQTIobrRVL3MHrJ7JGn6JIjfUbqyZJKAezr3qeYCSQelCGsSiSlkCbcyJT72Wsw0MF/NJ103QDS8fppLiiKdkvhsZgbRNiAVWxsxFHfAlh20Q33Xiw+4G8WrrNgi8fG70qV49yvNZplWyigA0sd8k3Wm1/1AAAAAjsiq1yXV/dOo+2j0SJOmJ6cHS1qRbPod/C76xtneHg0PYy73F9GMuqqBXEJGq9LL514QOOkDjSQ12RnT/KNCsA==</SSIS:Property>
           <SSIS:Property SSIS:Name="FormatVersion">1</SSIS:Property>
         </SSIS:Properties>
         <SSIS:Packages>
@@ -64,7 +64,7 @@
                 <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="Value">Data Source=np:\\.\pipe\LOCALDB#D88FA9D4\tsql\query;User ID=sa;Initial Catalog=BTL_Kho;Provider=SQLOLEDB.1;Persist Security Info=True;Auto Translate=False;Application Name=SSIS-KhoDL-{D2C6EABA-FB76-4FE5-920A-50E4A34F78CA}localhost.BTL_Kho.sa;</SSIS:Property>
+                <SSIS:Property SSIS:Name="Value">Data Source=np:\\.\pipe\LOCALDB#DD0EE4E2\tsql\query;User ID=sa;Initial Catalog=BTL_Kho;Provider=SQLOLEDB.1;Persist Security Info=True;Auto Translate=False;Application Name=SSIS-KhoDL-{D2C6EABA-FB76-4FE5-920A-50E4A34F78CA}localhost.BTL_Kho.sa;</SSIS:Property>
                 <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
               </SSIS:Properties>
             </SSIS:Parameter>
@@ -168,7 +168,7 @@
                 <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="Value">np:\\.\pipe\LOCALDB#D88FA9D4\tsql\query</SSIS:Property>
+                <SSIS:Property SSIS:Name="Value">np:\\.\pipe\LOCALDB#DD0EE4E2\tsql\query</SSIS:Property>
                 <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
               </SSIS:Properties>
             </SSIS:Parameter>
@@ -213,7 +213,7 @@
                 <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="Value">Data Source=np:\\.\pipe\LOCALDB#D88FA9D4\tsql\query;User ID=sa;Initial Catalog=BTL_IDB;Provider=SQLOLEDB.1;Persist Security Info=True;Auto Translate=False;Application Name=SSIS-{2E6E78E2-DAA6-4816-B112-ABAD7B55215F}DANGNGUYEN_SERVER_MULTI_01.BTL_IDB.sa;</SSIS:Property>
+                <SSIS:Property SSIS:Name="Value">Data Source=np:\\.\pipe\LOCALDB#DD0EE4E2\tsql\query;User ID=sa;Initial Catalog=BTL_IDB;Provider=SQLOLEDB.1;Persist Security Info=True;Auto Translate=False;Application Name=SSIS-{2E6E78E2-DAA6-4816-B112-ABAD7B55215F}DANGNGUYEN_SERVER_MULTI_01.BTL_IDB.sa;</SSIS:Property>
                 <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
               </SSIS:Properties>
             </SSIS:Parameter>
@@ -317,7 +317,7 @@
                 <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="Value">np:\\.\pipe\LOCALDB#D88FA9D4\tsql\query</SSIS:Property>
+                <SSIS:Property SSIS:Name="Value">np:\\.\pipe\LOCALDB#DD0EE4E2\tsql\query</SSIS:Property>
                 <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
               </SSIS:Properties>
             </SSIS:Parameter>
@@ -344,10 +344,10 @@
                 <SSIS:Property SSIS:Name="Name">Load_Facts</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">264</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">307</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{E134A363-4D8D-44F4-8292-0E8981B1A251}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{5E8C1B5B-BAEF-440F-9294-4D6305D6BA27}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
