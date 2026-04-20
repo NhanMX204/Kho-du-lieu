@@ -138,3 +138,4 @@ D:\KhoDL-backend\KhoDL\obj\Debug\net8.0\refint\KhoDL.dll
 D:\KhoDL-backend\KhoDL\obj\Debug\net8.0\KhoDL.pdb
 D:\KhoDL-backend\KhoDL\obj\Debug\net8.0\KhoDL.genruntimeconfig.cache
 D:\KhoDL-backend\KhoDL\obj\Debug\net8.0\ref\KhoDL.dll
+D:\KhoDL-backend\KhoDL\obj\Debug\net8.0\KhoDL.sourcelink.json

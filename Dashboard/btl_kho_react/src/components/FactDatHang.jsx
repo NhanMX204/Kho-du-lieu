@@ -2,397 +2,316 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import {
     BarChart, Bar, XAxis, YAxis, CartesianGrid,
-    Tooltip, Legend, ResponsiveContainer, PieChart, Pie, Cell
+    Tooltip, Legend, ResponsiveContainer, PieChart, Pie, Cell, LineChart, Line
 } from 'recharts';
-import { Alert, Button, Spinner, ButtonGroup, Row, Col } from 'react-bootstrap';
+
+const API_BASE = 'http://localhost:5262';
+
+const PIE_COLORS = [
+    '#6366f1', '#10b981', '#f59e0b', '#ef4444',
+    '#06b6d4', '#8b5cf6', '#ec4899', '#14b8a6',
+    '#f97316', '#84cc16', '#a855f7', '#0ea5e9',
+];
+
+const formatYAxis = (val) => {
+    if (val >= 1e9) return (val / 1e9).toFixed(1) + 'B';
+    if (val >= 1e6) return (val / 1e6).toFixed(1) + 'M';
+    if (val >= 1e3) return (val / 1e3).toFixed(1) + 'K';
+    return val;
+};
+
+const formatCurrency = (val) => {
+    if (val >= 1e9) return `${(val / 1e9).toFixed(2)}B đ`;
+    if (val >= 1e6) return `${(val / 1e6).toFixed(1)}M đ`;
+    if (val >= 1e3) return `${(val / 1e3).toFixed(1)}K đ`;
+    return `${val} đ`;
+};
+
+const CustomBarTooltip = ({ active, payload, label, unit }) => {
+    if (active && payload && payload.length) {
+        return (
+            <div style={{
+                background: 'rgba(17,24,39,0.97)',
+                border: '1px solid rgba(255,255,255,0.1)',
+                borderRadius: 10,
+                padding: '12px 16px',
+                boxShadow: '0 8px 30px rgba(0,0,0,0.5)',
+            }}>
+                <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.75rem', marginBottom: 4 }}>{label}</p>
+                <p style={{ margin: 0, color: payload[0]?.fill || '#6366f1', fontWeight: 700, fontSize: '0.95rem' }}>
+                    {unit === 'currency' ? formatCurrency(payload[0]?.value) : Number(payload[0]?.value).toLocaleString() + ' đ.hàng'}
+                </p>
+            </div>
+        );
+    }
+    return null;
+};
+
+const CustomPieTooltip = ({ active, payload }) => {
+    if (active && payload && payload.length) {
+        return (
+            <div style={{
+                background: 'rgba(17,24,39,0.97)',
+                border: '1px solid rgba(255,255,255,0.1)',
+                borderRadius: 10,
+                padding: '12px 16px',
+                boxShadow: '0 8px 30px rgba(0,0,0,0.5)',
+            }}>
+                <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.75rem', marginBottom: 4 }}>{payload[0]?.name}</p>
+                <p style={{ margin: 0, color: payload[0]?.payload?.fill || '#6366f1', fontWeight: 700, fontSize: '0.95rem' }}>
+                    {formatCurrency(payload[0]?.value)}
+                </p>
+            </div>
+        );
+    }
+    return null;
+};
+
+const PERIOD_LABELS = { nam: 'Năm', quy: 'Quý', thang: 'Tháng', ngay: 'Ngày' };
+const PERIOD_ENDPOINTS = {
+    nam: `${API_BASE}/api/factdathang/nam-soluong`,
+    quy: `${API_BASE}/api/factdathang/quy-soluong`,
+    thang: `${API_BASE}/api/factdathang/thang-soluong`,
+    ngay: `${API_BASE}/api/factdathang/ngay-soluong`,
+};
 
 const FactDatHang = () => {
-    const [data, setData] = useState([]);
+    const [timeData, setTimeData] = useState([]);
     const [productData, setProductData] = useState([]);
     const [stateData, setStateData] = useState([]);
     const [error, setError] = useState(null);
     const [loading, setLoading] = useState(false);
     const [timePeriod, setTimePeriod] = useState('nam');
     const [locationType, setLocationType] = useState('bang');
-    const [locationTitle, setLocationTitle] = useState('Biểu Đồ Tổng Tiền Theo Bang');
 
-    const fetchData = async (period) => {
-        setLoading(true);
+    const fetchTimeData = async (period) => {
         try {
-            let endpoint = '';
-            switch (period) {
-                case 'nam':
-                    endpoint = 'http://localhost:5262/api/factdathang/nam-soluong';
-                    break;
-                case 'quy':
-                    endpoint = 'http://localhost:5262/api/factdathang/quy-soluong';
-                    break;
-                case 'thang':
-                    endpoint = 'http://localhost:5262/api/factdathang/thang-soluong';
-                    break;
-                case 'ngay':
-                    endpoint = 'http://localhost:5262/api/factdathang/ngay-soluong';
-                    break;
-                default:
-                    endpoint = 'http://localhost:5262/api/factdathang/nam-soluong';
-            }
-
-            const response = await axios.get(endpoint);
-            console.log(`Raw Order Data (${period}):`, response.data);
-
-            const transformedData = response.data.map(item => {
-                let name = '';
-                switch (period) {
-                    case 'nam':
-                        name = `${item.nam}`;
-                        break;
-                    case 'quy':
-                        name = `${item.quy}`;
-                        break;
-                    case 'thang':
-                        name = `${item.thang}`;
-                        break;
-                    case 'ngay':
-                        name = `${item.ngay}`;
-                        break;
-                    default:
-                        name = `${item.nam}`;
-                }
-                return {
-                    name: name,
-                    value: item.tongSoluongdat
-                };
-            });
-            console.log('Transformed Order Data:', transformedData);
-
-            setData(transformedData);
-            setError(null);
-        } catch (err) {
-            setError('Không thể tải dữ liệu đặt hàng. Vui lòng thử lại.');
-            console.error('Error fetching data:', err);
-        } finally {
-            setLoading(false);
+            const res = await axios.get(PERIOD_ENDPOINTS[period]);
+            const transformed = res.data.map(item => ({
+                name: String(item[period === 'nam' ? 'nam' : period === 'quy' ? 'quy' : period === 'thang' ? 'thang' : 'ngay']),
+                value: item.tongSoluongdat,
+            }));
+            setTimeData(transformed);
+        } catch (e) {
+            console.error(e);
         }
     };
 
     const fetchProductData = async () => {
         try {
-            const response = await axios.get('http://localhost:5262/api/factdathang/mh-soluong');
-            console.log('Raw Product Data:', response.data);
-
-            const transformedData = response.data.map(item => ({
+            const res = await axios.get(`${API_BASE}/api/factdathang/mh-soluong`);
+            setProductData(res.data.map(item => ({
                 name: `MH ${item.maMH}`,
-                value: item.soluongdat
-            }));
-            console.log('Transformed Product Data:', transformedData);
-
-            setProductData(transformedData);
-        } catch (err) {
-            console.error('Error fetching product data:', err);
-        }
-    };
-
-    const fetchStateData = async () => {
-        try {
-            const response = await axios.get('http://localhost:5262/api/factdathang/bang-tongtien');
-            console.log('Raw State Data:', response.data);
-
-            const transformedData = response.data.map(item => ({
-                name: item.bang,
-                value: item.tongTien
-            }));
-            console.log('Transformed State Data:', transformedData);
-
-            setStateData(transformedData);
-        } catch (err) {
-            console.error('Error fetching state data:', err);
-        }
+                value: item.soluongdat,
+            })));
+        } catch (e) { console.error(e); }
     };
 
     const fetchLocationData = async (type) => {
         try {
-            const endpoint = type === 'bang' 
-                ? 'http://localhost:5262/api/factdathang/bang-tongtien'
-                : 'http://localhost:5262/api/factdathang/thanhpho-tongtien';
-            
-            const response = await axios.get(endpoint);
-            console.log(`Raw ${type} Data:`, response.data);
-
-            const transformedData = response.data.map(item => ({
+            const ep = type === 'bang'
+                ? `${API_BASE}/api/factdathang/bang-tongtien`
+                : `${API_BASE}/api/factdathang/thanhpho-tongtien`;
+            const res = await axios.get(ep);
+            setStateData(res.data.map(item => ({
                 name: type === 'bang' ? item.bang : item.tenTP,
-                value: item.tongTien
-            }));
-            console.log(`Transformed ${type} Data:`, transformedData);
+                value: Number(item.tongTien),
+            })));
+        } catch (e) { console.error(e); }
+    };
 
-            setLocationData(transformedData);
-        } catch (err) {
-            console.error(`Error fetching ${type} data:`, err);
+    const loadAll = async (period, locType) => {
+        setLoading(true);
+        setError(null);
+        try {
+            await Promise.all([
+                fetchTimeData(period),
+                fetchProductData(),
+                fetchLocationData(locType),
+            ]);
+        } catch (e) {
+            setError('Không thể tải dữ liệu. Kiểm tra kết nối API / SSAS.');
+        } finally {
+            setLoading(false);
         }
     };
 
-    useEffect(() => {
-        fetchData(timePeriod);
-        fetchProductData();
-        fetchStateData();
-    }, [timePeriod]);
+    useEffect(() => { loadAll(timePeriod, locationType); }, []);
 
-    const formatYAxis = (tickItem) => {
-        if (tickItem >= 1000000000) {
-            return (tickItem / 1000000000).toFixed(1) + 'B';
-        }
-        if (tickItem >= 1000000) {
-            return (tickItem / 1000000).toFixed(1) + 'M';
-        }
-        if (tickItem >= 1000) {
-            return (tickItem / 1000).toFixed(1) + 'K';
-        }
-        return tickItem;
+    const handlePeriodChange = (p) => {
+        setTimePeriod(p);
+        fetchTimeData(p);
     };
 
-    const formatCurrency = (value) => {
-        if (value >= 1000000000) {
-            return `${(value / 1000000000).toFixed(1)}B đ`;
-        }
-        if (value >= 1000000) {
-            return `${(value / 1000000).toFixed(1)}M đ`;
-        }
-        if (value >= 1000) {
-            return `${(value / 1000).toFixed(1)}K đ`;
-        }
-        return `${value.toFixed(2)}`;
+    const handleLocationChange = (t) => {
+        setLocationType(t);
+        fetchLocationData(t);
     };
 
-    const CustomTooltip = ({ active, payload, label }) => {
-        if (active && payload && payload.length) {
-            return (
-                <div style={{ 
-                    backgroundColor: 'white', 
-                    padding: '10px', 
-                    border: '1px solid #ccc',
-                    borderRadius: '5px'
-                }}>
-                    <p style={{ margin: 0 }}>{`${label}`}</p>
-                    <p style={{ margin: 0, color: '#8884d8' }}>
-                        {`Số lượng đặt: ${formatYAxis(payload[0].value)}`}
-                    </p>
-                </div>
-            );
-        }
-        return null;
-    };
-
-    const CustomPieTooltip = ({ active, payload }) => {
-        if (active && payload && payload.length) {
-            return (
-                <div style={{ 
-                    backgroundColor: 'white', 
-                    padding: '10px', 
-                    border: '1px solid #ccc',
-                    borderRadius: '5px'
-                }}>
-                    <p style={{ margin: 0 }}>{`${payload[0].name}`}</p>
-                    <p style={{ margin: 0, color: '#8884d8' }}>
-                        {`Tổng tiền: ${formatCurrency(payload[0].value)}`}
-                    </p>
-                </div>
-            );
-        }
-        return null;
-    };
-
-    const getChartTitle = () => {
-        switch (timePeriod) {
-            case 'nam':
-                return 'Biểu Đồ Đặt Hàng Theo Năm';
-            case 'quy':
-                return 'Biểu Đồ Đặt Hàng Theo Quý';
-            case 'thang':
-                return 'Biểu Đồ Đặt Hàng Theo Tháng';
-            case 'ngay':
-                return 'Biểu Đồ Đặt Hàng Theo Ngày';
-            default:
-                return 'Biểu Đồ Đặt Hàng';
-        }
-    };
-
-    const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#8884D8', '#82CA9D', '#FF6B6B', '#4ECDC4'];
+    const totalOrders = timeData.reduce((s, d) => s + Number(d.value || 0), 0);
+    const totalRevenue = stateData.reduce((s, d) => s + Number(d.value || 0), 0);
 
     return (
-        <div className="container mt-4">
-            <h2>{getChartTitle()}</h2>
-            {error && <Alert variant="danger">{error}</Alert>}
-            
-            <div className="d-flex justify-content-between align-items-center mb-3">
-                <ButtonGroup>
-                    <Button 
-                        variant={timePeriod === 'nam' ? 'primary' : 'outline-primary'}
-                        onClick={() => setTimePeriod('nam')}
-                    >
-                        Năm
-                    </Button>
-                    <Button 
-                        variant={timePeriod === 'quy' ? 'primary' : 'outline-primary'}
-                        onClick={() => setTimePeriod('quy')}
-                    >
-                        Quý
-                    </Button>
-                    <Button 
-                        variant={timePeriod === 'thang' ? 'primary' : 'outline-primary'}
-                        onClick={() => setTimePeriod('thang')}
-                    >
-                        Tháng
-                    </Button>
-                    <Button 
-                        variant={timePeriod === 'ngay' ? 'primary' : 'outline-primary'}
-                        onClick={() => setTimePeriod('ngay')}
-                    >
-                        Ngày
-                    </Button>
-                </ButtonGroup>
-
-                <Button 
-                    variant="primary" 
-                    onClick={() => {
-                        fetchData(timePeriod);
-                        fetchProductData();
-                        fetchStateData();
-                    }} 
-                    disabled={loading}
-                >
-                    {loading ? (
-                        <>
-                            <Spinner
-                                as="span"
-                                animation="border"
-                                size="sm"
-                                role="status"
-                                aria-hidden="true"
-                                className="me-2"
-                            />
-                            Đang tải...
-                        </>
-                    ) : (
-                        'Tải Lại Dữ Liệu'
-                    )}
-                </Button>
+        <div>
+            {/* Header */}
+            <div className="page-header">
+                <div className="page-header-left">
+                    <h1 className="page-title">📊 Phân Tích Đặt Hàng</h1>
+                    <p className="page-subtitle">Từ Fact_DatHang · BTL_Kho SQL + SSAS OLAP</p>
+                </div>
+                <button className="btn-primary-modern" onClick={() => loadAll(timePeriod, locationType)} disabled={loading}>
+                    {loading ? <><span className="spinner-modern" style={{ width: 16, height: 16, borderWidth: 2 }}></span> Đang tải...</> : '↻ Làm Mới'}
+                </button>
             </div>
 
-            <Row>
-                <Col md={12} className="mb-4">
-                    <div style={{ width: '100%', height: 600 }}>
-                        <ResponsiveContainer>
-                            <BarChart data={data} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
-                                <CartesianGrid strokeDasharray="3 3" />
-                                <XAxis 
-                                    dataKey="name" 
-                                    angle={-45} 
-                                    textAnchor="end" 
-                                    height={100}
-                                />
-                                <YAxis 
-                                    label={{ value: 'Số Lượng Đặt Hàng', angle: -90, position: 'insideLeft' }} 
-                                    tickFormatter={formatYAxis}
-                                />
-                                <Tooltip 
-                                    content={<CustomTooltip />}
-                                    formatter={(value) => formatYAxis(value)}
-                                />
-                                <Legend />
-                                <Bar 
-                                    dataKey="value" 
-                                    name="Số Lượng Đặt Hàng" 
-                                    fill="#8884d8"
-                                    barSize={40}
-                                />
-                            </BarChart>
-                        </ResponsiveContainer>
-                    </div>
-                </Col>
+            {error && <div className="alert-modern danger"><span>⚠️</span> {error}</div>}
 
-                <Col md={12} className="mb-4">
-                    <h3 className="text-center mb-3">Biểu Đồ Đặt Hàng Theo Mặt Hàng</h3>
-                    <div style={{ width: '100%', height: 600 }}>
-                        <ResponsiveContainer>
-                            <BarChart data={productData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
-                                <CartesianGrid strokeDasharray="3 3" />
-                                <XAxis 
-                                    dataKey="name" 
-                                    angle={-45} 
-                                    textAnchor="end" 
-                                    height={150}
-                                />
-                                <YAxis 
-                                    label={{ value: 'Số Lượng Đặt Hàng', angle: -90, position: 'insideLeft' }} 
-                                    tickFormatter={formatYAxis}
-                                />
-                                <Tooltip 
-                                    content={<CustomTooltip />}
-                                    formatter={(value) => formatYAxis(value)}
-                                />
-                                <Legend />
-                                <Bar 
-                                    dataKey="value" 
-                                    name="Số Lượng Đặt Hàng" 
-                                    fill="#82ca9d"
-                                    barSize={50}
-                                />
-                            </BarChart>
-                        </ResponsiveContainer>
+            {/* Summary Stats */}
+            <div className="stat-cards-grid" style={{ marginBottom: 20 }}>
+                <div className="stat-card">
+                    <div className="stat-icon purple">📦</div>
+                    <div className="stat-info">
+                        <div className="stat-value">{totalOrders.toLocaleString()}</div>
+                        <div className="stat-label">Tổng SL Đặt Hàng ({PERIOD_LABELS[timePeriod]})</div>
                     </div>
-                </Col>
+                </div>
+                <div className="stat-card">
+                    <div className="stat-icon green">💰</div>
+                    <div className="stat-info">
+                        <div className="stat-value" style={{ fontSize: '1.1rem' }}>{formatCurrency(totalRevenue)}</div>
+                        <div className="stat-label">Tổng Tiền ({locationType === 'bang' ? 'Theo Bang' : 'Theo TP'})</div>
+                    </div>
+                </div>
+                <div className="stat-card">
+                    <div className="stat-icon cyan">🧺</div>
+                    <div className="stat-info">
+                        <div className="stat-value">{productData.length}</div>
+                        <div className="stat-label">Mặt Hàng Có Đơn</div>
+                    </div>
+                </div>
+                <div className="stat-card">
+                    <div className="stat-icon amber">📍</div>
+                    <div className="stat-info">
+                        <div className="stat-value">{stateData.length}</div>
+                        <div className="stat-label">{locationType === 'bang' ? 'Bang' : 'Thành Phố'} Có Doanh Thu</div>
+                    </div>
+                </div>
+            </div>
 
-                <Col md={12}>
-                <div className="d-flex justify-content-center mb-3">
-                        <ButtonGroup>
-                        <Button 
-                                variant={locationType === 'bang' ? 'primary' : 'outline-primary'}
-                                onClick={() => {
-                                    setLocationType('bang');
-                                    setLocationTitle('Biểu Đồ Tổng Tiền Theo Bang');
-                                    fetchLocationData('bang')
-                                }}
-                            >
-                                Bang
-                            </Button>
-                            <Button 
-                                variant={locationType === 'thanhpho' ? 'primary' : 'outline-primary'}
-                                onClick={() => {
-                                    setLocationType('thanhpho');
-                                    setLocationTitle('Biểu Đồ Tổng Tiền Theo Thành Phố');
-                                    fetchLocationData('thanhpho')
-                                }}
-                            >
-                                Thành Phố
-                            </Button>
-                        </ButtonGroup>
+            {loading ? (
+                <div className="loading-container">
+                    <div className="spinner-modern"></div>
+                    <span>Đang truy vấn dữ liệu...</span>
+                </div>
+            ) : (
+                <>
+                    {/* Time Chart */}
+                    <div className="chart-card">
+                        <div className="chart-card-header">
+                            <div>
+                                <div className="chart-card-title">
+                                    <span className="title-icon">📈</span>
+                                    Số Lượng Đặt Hàng Theo {PERIOD_LABELS[timePeriod]}
+                                </div>
+                                <div className="chart-card-sub">SQL: Fact_DatHang JOIN Dim_ThoiGian</div>
+                            </div>
+                            <div className="btn-group-modern">
+                                {Object.entries(PERIOD_LABELS).map(([k, v]) => (
+                                    <button
+                                        key={k}
+                                        className={`btn-filter ${timePeriod === k ? 'active' : ''}`}
+                                        onClick={() => handlePeriodChange(k)}
+                                    >{v}</button>
+                                ))}
+                            </div>
+                        </div>
+                        <div style={{ width: '100%', height: 380 }}>
+                            <ResponsiveContainer>
+                                <BarChart data={timeData} margin={{ top: 10, right: 20, left: 10, bottom: 40 }}>
+                                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
+                                    <XAxis dataKey="name" tick={{ fill: 'var(--text-muted)', fontSize: 12 }} angle={timePeriod === 'thang' || timePeriod === 'ngay' ? -30 : 0} textAnchor={timePeriod === 'thang' || timePeriod === 'ngay' ? 'end' : 'middle'} height={50} />
+                                    <YAxis tickFormatter={formatYAxis} tick={{ fill: 'var(--text-muted)', fontSize: 11 }} />
+                                    <Tooltip content={<CustomBarTooltip unit="count" />} />
+                                    <Bar dataKey="value" name="Số Lượng Đặt" fill="#6366f1" radius={[5, 5, 0, 0]} maxBarSize={60} />
+                                </BarChart>
+                            </ResponsiveContainer>
+                        </div>
                     </div>
-                    <h3 className="text-center mb-3">{locationTitle}</h3>
-                    <div style={{ width: '100%', height: 600 }}>
-                        <ResponsiveContainer>
-                            <PieChart>
-                                <Pie
-                                    data={stateData}
-                                    cx="50%"
-                                    cy="50%"
-                                    labelLine={false}
-                                    label={({ name, percent }) => `${name} (${(percent * 100).toFixed(0)}%)`}
-                                    outerRadius={150}
-                                    fill="#8884d8"
-                                    dataKey="value"
-                                >
-                                    {stateData.map((entry, index) => (
-                                        <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                                    ))}
-                                </Pie>
-                                <Tooltip content={<CustomPieTooltip />} />
-                                <Legend />
-                            </PieChart>
-                        </ResponsiveContainer>
+
+                    {/* Product & Location Charts side by side */}
+                    <div className="grid-2">
+                        {/* Product */}
+                        <div className="chart-card">
+                            <div className="chart-card-header">
+                                <div>
+                                    <div className="chart-card-title">
+                                        <span className="title-icon">🧺</span>SL Đặt Theo Mặt Hàng
+                                    </div>
+                                    <div className="chart-card-sub">SSAS MDX · 4D_DatHang</div>
+                                </div>
+                            </div>
+                            {productData.length === 0 ? (
+                                <div className="empty-state"><div className="empty-state-icon">📭</div><div>Không có dữ liệu</div></div>
+                            ) : (
+                                <div style={{ width: '100%', height: 320 }}>
+                                    <ResponsiveContainer>
+                                        <BarChart data={productData} margin={{ top: 5, right: 10, left: 0, bottom: 60 }}>
+                                            <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
+                                            <XAxis dataKey="name" angle={-40} textAnchor="end" height={70} tick={{ fill: 'var(--text-muted)', fontSize: 10 }} />
+                                            <YAxis tickFormatter={formatYAxis} tick={{ fill: 'var(--text-muted)', fontSize: 10 }} />
+                                            <Tooltip content={<CustomBarTooltip unit="count" />} />
+                                            <Bar dataKey="value" name="Số Lượng" fill="#10b981" radius={[4, 4, 0, 0]} />
+                                        </BarChart>
+                                    </ResponsiveContainer>
+                                </div>
+                            )}
+                        </div>
+
+                        {/* Location Pie */}
+                        <div className="chart-card">
+                            <div className="chart-card-header">
+                                <div>
+                                    <div className="chart-card-title">
+                                        <span className="title-icon">🗺️</span>Tổng Tiền Theo {locationType === 'bang' ? 'Bang' : 'Thành Phố'}
+                                    </div>
+                                    <div className="chart-card-sub">SSAS MDX · 4D_DatHang · Measure: Tongtien</div>
+                                </div>
+                                <div className="btn-group-modern">
+                                    <button className={`btn-filter ${locationType === 'bang' ? 'active' : ''}`} onClick={() => handleLocationChange('bang')}>Bang</button>
+                                    <button className={`btn-filter ${locationType === 'thanhpho' ? 'active' : ''}`} onClick={() => handleLocationChange('thanhpho')}>TP</button>
+                                </div>
+                            </div>
+                            {stateData.length === 0 ? (
+                                <div className="empty-state"><div className="empty-state-icon">📭</div><div>Không có dữ liệu</div></div>
+                            ) : (
+                                <div style={{ width: '100%', height: 320 }}>
+                                    <ResponsiveContainer>
+                                        <PieChart>
+                                            <Pie
+                                                data={stateData}
+                                                cx="50%" cy="50%"
+                                                outerRadius={110}
+                                                innerRadius={50}
+                                                dataKey="value"
+                                                label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
+                                                labelLine={false}
+                                            >
+                                                {stateData.map((entry, index) => (
+                                                    <Cell key={`cell-${index}`} fill={PIE_COLORS[index % PIE_COLORS.length]} />
+                                                ))}
+                                            </Pie>
+                                            <Tooltip content={<CustomPieTooltip />} />
+                                            <Legend wrapperStyle={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }} />
+                                        </PieChart>
+                                    </ResponsiveContainer>
+                                </div>
+                            )}
+                        </div>
                     </div>
-                </Col>
-            </Row>
+                </>
+            )}
         </div>
     );
 };
 
-export default FactDatHang; 
+export default FactDatHang;

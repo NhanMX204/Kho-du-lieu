@@ -1,35 +1,35 @@
-// import { useState } from 'react'
-// import reactLogo from './assets/react.svg'
-// import viteLogo from '/vite.svg'
-import './App.css'
-import DoanhThu from "./components/DoanhThu.jsx";
-import {Route, Routes} from "react-router";
-import YeuCau1 from "./components/YeuCau1.jsx";
-import YeuCau2 from "./components/YeuCau2.jsx";
-import CustomerOrderList from "./components/CustomerOrderList.jsx";
-import CustomerLocation from "./components/CustomerLocation.jsx";
-import CustomerType from "./components/CustomerType.jsx";
-import {HomePage} from "./components/HomePage.jsx";
-import FactHangNhapTable from './components/FactHangNhapTable.jsx';
-import FactDatHang from './components/FactDatHang.jsx';
-
+import './App.css';
+import { Route, Routes } from 'react-router';
+import { Layout } from './components/Layout';
+import { HomePage } from './components/HomePage';
+import FactHangNhapTable from './components/FactHangNhapTable';
+import FactDatHang from './components/FactDatHang';
+import { YC1, YC2, YC3, YC4, YC5, YC6, YC7, YC8, YC9 } from './components/YeuCauPage';
 
 function App() {
-  // const [count, setCount] = useState(0)
-
     return (
-        <Routes>
-            <Route path={"/"} element={<HomePage/>}></Route>
-            <Route path={"/doanhthu"} element={<DoanhThu/>}/>
-            <Route path={"/yc1"} element={<YeuCau1/>}></Route>
-            <Route path={"/yc2"} element={<YeuCau2/>}></Route>
-            <Route path={"/order-yc2"} element={<CustomerOrderList/>}></Route>
-            <Route path={"/location-yc6"} element={<CustomerLocation/>}></Route>
-            <Route path={"/KH-type-yc9" } element={<CustomerType/>}></Route>
-            <Route path={"/factHN"} element={<FactHangNhapTable/>}></Route>
-            <Route path={"/factDH"} element={<FactDatHang/>}></Route>
-        </Routes>
+        <Layout>
+            <Routes>
+                {/* Home */}
+                <Route path="/" element={<HomePage />} />
+
+                {/* OLAP Dashboards */}
+                <Route path="/factHN" element={<FactHangNhapTable />} />
+                <Route path="/factDH" element={<FactDatHang />} />
+
+                {/* 9 Yêu Cầu Nghiệp Vụ */}
+                <Route path="/yc/1" element={<YC1 />} />
+                <Route path="/yc/2" element={<YC2 />} />
+                <Route path="/yc/3" element={<YC3 />} />
+                <Route path="/yc/4" element={<YC4 />} />
+                <Route path="/yc/5" element={<YC5 />} />
+                <Route path="/yc/6" element={<YC6 />} />
+                <Route path="/yc/7" element={<YC7 />} />
+                <Route path="/yc/8" element={<YC8 />} />
+                <Route path="/yc/9" element={<YC9 />} />
+            </Routes>
+        </Layout>
     );
 }
 
-export default App
+export default App;

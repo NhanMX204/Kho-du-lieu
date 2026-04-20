@@ -1,113 +1,190 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import { Table, Button, Alert, Card } from 'react-bootstrap';
+
+const API_BASE = 'http://localhost:5262';
 
 const CustomerLocation = () => {
     const [customers, setCustomers] = useState([]);
+    const [selected, setSelected] = useState(null);
     const [location, setLocation] = useState(null);
-    const [selectedCustomer, setSelectedCustomer] = useState(null);
+    const [search, setSearch] = useState('');
+    const [loading, setLoading] = useState(false);
+    const [locLoading, setLocLoading] = useState(false);
     const [error, setError] = useState(null);
 
-    // Lấy danh sách khách hàng
-    const fetchCustomers = async () => {
-        try {
-            const response = await axios.get('http://localhost:5262/api/customer/customers');
-            setCustomers(response.data);
-            setError(null);
-        } catch (err) {
-            setError('Không thể tải dữ liệu khách hàng. Vui lòng thử lại.');
-            console.error(err);
-        }
-    };
-
-    // Lấy thông tin thành phố và bang của khách hàng
-    const fetchCustomerLocation = async (maKH) => {
-        try {
-            const response = await axios.get(`http://localhost:5262/api/customer/${maKH}/location`);
-            setLocation(response.data);
-            setError(null);
-        } catch (err) {
-            setError('Không thể tải thông tin địa điểm. Vui lòng thử lại.');
-            console.error(err);
-            setLocation(null);
-        }
-    };
-
-    // Gọi API khách hàng khi component được mount
     useEffect(() => {
-        fetchCustomers();
+        setLoading(true);
+        axios.get(`${API_BASE}/api/customer/customers`)
+            .then(res => setCustomers(res.data))
+            .catch(() => setError('Không thể tải danh sách khách hàng.'))
+            .finally(() => setLoading(false));
     }, []);
 
-    // Xử lý khi chọn khách hàng
-    const handleCustomerSelect = (customer) => {
-        if (customer && typeof customer.maKH === 'string' && customer.maKH.trim() !== '') {
-            setSelectedCustomer(customer);
-            fetchCustomerLocation(customer.maKH);
-        } else {
-            setError('Mã khách hàng không hợp lệ. Vui lòng chọn lại.');
-            console.error('Dữ liệu khách hàng:', customer);
-            setLocation(null);
+    const handleSelect = async (customer) => {
+        setSelected(customer);
+        setLocation(null);
+        setLocLoading(true);
+        try {
+            const maKH = customer.maKH || customer.MaKH;
+            const res = await axios.get(`${API_BASE}/api/customer/${maKH}/location`);
+            setLocation(res.data);
+        } catch {
+            setError('Không tìm được địa điểm cho khách hàng này.');
+        } finally {
+            setLocLoading(false);
         }
     };
 
+    const filtered = customers.filter(c =>
+        (c.tenKH || '').toLowerCase().includes(search.toLowerCase()) ||
+        (c.maKH || '').toLowerCase().includes(search.toLowerCase())
+    );
+
     return (
-        <div className="container mt-4">
-            <h2>Danh Sách Khách Hàng</h2>
-            {error && <Alert variant="danger">{error}</Alert>}
-            <Button variant="primary" onClick={fetchCustomers} className="mb-3">
-                Tải Lại Khách Hàng
-            </Button>
-            {selectedCustomer && (
-                <Card className="mt-4">
-                    <Card.Header>Thông Tin Địa Điểm của {selectedCustomer.tenKH}</Card.Header>
-                    <Card.Body>
-                        {location ? (
-                            <>
-                                <p><strong>Thành Phố:</strong> {location.tenTP}</p>
-                                <p><strong>Bang:</strong> {location.bang}</p>
-                            </>
-                        ) : (
-                            <p>Không có thông tin địa điểm hoặc khách hàng không hợp lệ.</p>
-                        )}
-                    </Card.Body>
-                </Card>
-            )}
-            
-            <Table striped bordered hover responsive>
-                <thead>
-                <tr>
-                    <th>Mã KH</th>
-                    <th>Tên Khách Hàng</th>
-                    <th>Ngày Đặt Hàng Đầu Tiên</th>
-                </tr>
-                </thead>
-                <tbody>
-                {customers.length > 0 ? (
-                    customers.map((customer, index) => (
-                        <tr
-                            key={index}
-                            onClick={() => handleCustomerSelect(customer)}
-                            style={{
-                                cursor: 'pointer',
-                                backgroundColor: selectedCustomer && selectedCustomer.maKH === customer.maKH ? '#e0e0e0' : 'inherit'
-                            }}
-                        >
-                            <td>{customer.maKH}</td>
-                            <td>{customer.tenKH}</td>
-                            <td>{customer.ngayDatHangDauTien || 'Chưa có'}</td>
-                        </tr>
-                    ))
-                ) : (
-                    <tr>
-                        <td colSpan="3" className="text-center">
-                            Không có dữ liệu khách hàng
-                        </td>
-                    </tr>
-                )}
-                </tbody>
-            </Table>
+        <div>
+            <div className="page-header">
+                <div className="page-header-left">
+                    <h1 className="page-title">📍 Vị Trí Khách Hàng</h1>
+                    <p className="page-subtitle">Yêu cầu 6 · BTL_IDB · KhachHang JOIN ThanhPho</p>
+                </div>
+            </div>
 
+            {error && <div className="alert-modern danger" onClick={() => setError(null)} style={{ cursor: 'pointer' }}><span>⚠️</span> {error} <span style={{ marginLeft: 'auto' }}>✕</span></div>}
 
+            <div className="grid-2">
+                {/* Customer List */}
+                <div className="chart-card" style={{ maxHeight: 560, display: 'flex', flexDirection: 'column' }}>
+                    <div className="chart-card-header">
+                        <div className="chart-card-title">
+                            <span className="title-icon">👥</span>Danh Sách Khách Hàng
+                        </div>
+                        <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{customers.length} KH</span>
+                    </div>
+
+                    <div className="search-bar" style={{ marginBottom: 12 }}>
+                        <span className="search-icon">🔍</span>
+                        <input
+                            placeholder="Tìm tên hoặc mã KH..."
+                            value={search}
+                            onChange={e => setSearch(e.target.value)}
+                        />
+                    </div>
+
+                    {loading ? (
+                        <div className="loading-container">
+                            <div className="spinner-modern"></div>
+                        </div>
+                    ) : (
+                        <div style={{ flex: 1, overflowY: 'auto' }}>
+                            <div className="table-modern-wrapper">
+                                <table className="table-modern">
+                                    <thead>
+                                        <tr>
+                                            <th>Mã KH</th>
+                                            <th>Tên Khách Hàng</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {filtered.map((c, i) => {
+                                            const isSelected = selected?.maKH === c.maKH;
+                                            return (
+                                                <tr
+                                                    key={i}
+                                                    onClick={() => handleSelect(c)}
+                                                    style={{
+                                                        cursor: 'pointer',
+                                                        background: isSelected ? 'rgba(99,102,241,0.1)' : undefined,
+                                                        borderLeft: isSelected ? '3px solid var(--brand-primary)' : '3px solid transparent',
+                                                    }}
+                                                >
+                                                    <td><span className="table-badge purple">{c.maKH}</span></td>
+                                                    <td style={{ fontWeight: 500 }}>{c.tenKH}</td>
+                                                </tr>
+                                            );
+                                        })}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    )}
+                </div>
+
+                {/* Location Detail */}
+                <div className="chart-card">
+                    <div className="chart-card-header">
+                        <div className="chart-card-title">
+                            <span className="title-icon">🗺️</span>Thông Tin Địa Điểm
+                        </div>
+                    </div>
+
+                    {!selected ? (
+                        <div className="empty-state">
+                            <div className="empty-state-icon">👈</div>
+                            <div className="empty-state-text">Chọn một khách hàng để xem địa điểm</div>
+                        </div>
+                    ) : locLoading ? (
+                        <div className="loading-container">
+                            <div className="spinner-modern"></div>
+                        </div>
+                    ) : location ? (
+                        <div style={{ padding: '8px 0' }}>
+                            {/* Customer name */}
+                            <div style={{
+                                background: 'rgba(99,102,241,0.08)',
+                                border: '1px solid rgba(99,102,241,0.2)',
+                                borderRadius: 12,
+                                padding: '20px 24px',
+                                marginBottom: 16,
+                            }}>
+                                <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 6 }}>Khách Hàng</div>
+                                <div style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--text-primary)' }}>{location.tenKH}</div>
+                            </div>
+
+                            {/* Location details */}
+                            <div style={{ display: 'flex', gap: 12 }}>
+                                <div style={{
+                                    flex: 1,
+                                    background: 'rgba(6,182,212,0.08)',
+                                    border: '1px solid rgba(6,182,212,0.2)',
+                                    borderRadius: 12,
+                                    padding: '20px 24px',
+                                }}>
+                                    <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 6 }}>🏙️ Thành Phố</div>
+                                    <div style={{ fontSize: '1.4rem', fontWeight: 700, color: '#67e8f9' }}>
+                                        {location.tenTP || 'Không xác định'}
+                                    </div>
+                                </div>
+                                <div style={{
+                                    flex: 1,
+                                    background: 'rgba(16,185,129,0.08)',
+                                    border: '1px solid rgba(16,185,129,0.2)',
+                                    borderRadius: 12,
+                                    padding: '20px 24px',
+                                }}>
+                                    <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 6 }}>🗺️ Bang</div>
+                                    <div style={{ fontSize: '1.4rem', fontWeight: 700, color: '#6ee7b7' }}>
+                                        {location.bang || 'Không xác định'}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style={{
+                                marginTop: 16,
+                                padding: '12px 16px',
+                                background: 'rgba(255,255,255,0.03)',
+                                border: '1px solid var(--border-color)',
+                                borderRadius: 8,
+                                fontSize: '0.78rem',
+                                color: 'var(--text-muted)',
+                            }}>
+                                📌 Địa chỉ đầy đủ: <strong style={{ color: 'var(--text-secondary)' }}>
+                                    {location.tenTP || '?'}, {location.bang || '?'}
+                                </strong>
+                            </div>
+                        </div>
+                    ) : null}
+                </div>
+            </div>
         </div>
     );
 };
